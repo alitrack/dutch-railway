@@ -1,5 +1,7 @@
 # Dutch Railway Explorer
 
+[Open the live demo](https://alitrack.github.io/dutch-railway/?lang=en) · [中文版](https://alitrack.github.io/dutch-railway/?lang=zh)
+
 Explore Dutch railway stops in 2023 and 2024 with DuckDB-Wasm, interactive maps and editable SQL in your browser.
 
 Select April 2023, open **Raw stops · month** and run `SELECT station, count(*) AS stops FROM raw_month GROUP BY station ORDER BY stops DESC LIMIT 1`. Expect Amsterdam Centraal with 33,426 stops.
@@ -17,3 +19,7 @@ Rankings count stop rows including cancellations. The map filters to matched sta
 ## Verification
 
 With the server running, DuckDB CLI on PATH and Playwright Chromium installed, run `uv run --with playwright python check.py`. Set CHROME to a Chromium executable if needed. The test independently queries monthly Parquet files via native DuckDB and compares the displayed rankings and weekday counts.
+
+## GitHub Pages
+
+The `main` branch holds the project. Publish the contents of `site/` with `git subtree push --prefix=site origin gh-pages`. The `.nojekyll` file keeps the static assets unchanged.
