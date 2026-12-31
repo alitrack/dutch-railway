@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Dutch Railway Explorer</title
+  ><link rel="icon" href="data:," /><link rel="stylesheet" href="rail.css" />
+  <header>
+    <strong>NL ↔ <span>Rail Lab</span></strong
+    ><small id="status">DuckDB-Wasm …</small><button id="lang">中文</button
+    ><button id="theme" aria-label="Theme">◐</button>
+  </header>
+  <main>
+    <div class="row">
+      <h1 data-t="Dutch railway|荷兰铁路">Dutch railway</h1>
+      <select id="year" aria-label="Year" disabled>
+        <option>2023</option>
+        <option>2024</option></select
+      ><select id="month" aria-label="Month" disabled></select>
+    </div>
+    <div id="summary"></div>
+    <fieldset disabled id="tools">
+      <div class="grid">
+        <section>
+          <div class="row">
+            <b data-t="Station activity|车站停靠热度"></b
+            ><button data-q="map">SQL ↘</button>
+          </div>
+          <canvas id="map" width="1000" height="940"></canvas>
+          <div class="row">
+            <button id="play">▶</button
+            ><input
+              id="day"
+              type="range"
+              min="0"
+              value="0"
+              aria-label="Day"
+            /><output id="date"></output>
+          </div>
+          <small id="legend"></small>
+        </section>
+        <div>
+          <section>
+            <div class="row">
+              <b data-t="Busiest stations|停靠次数前五名"></b
+              ><button data-q="rank">SQL ↘</button>
+            </div>
+            <div id="ranking"></div>
+          </section>
+          <section>
+            <div class="row">
+              <b data-t="Nearest stations|最近的五个车站"></b
+              ><button data-q="near">SQL ↘</button>
+            </div>
+            <small
+              data-t="Click anywhere on the map · great-circle distance|点击地图任意位置 · 球面直线距离"
+            ></small>
+            <div id="nearby"></div>
+          </section>
+        </div>
+      </div>
+      <section>
+        <div class="row">
+          <b
+            data-t="Distinct trains · weekday × month|去重列车班次 · 星期 × 月份"
+          ></b
+          ><button data-q="heat">SQL ↘</button>
+        </div>
+        <div id="heat"></div>
+        <small id="scale"></small>
+      </section>
+      <section id="lab">
+        <div class="row">
+          <b data-t="SQL lab|SQL 实验室"></b
+          ><select id="preset" aria-label="SQL"></select
+          ><button id="reset" data-t="Reset|重置"></button
+          ><button id="copy" data-t="Copy|复制"></button
+          ><button id="run" data-t="▶ Run|▶ 运行"></button>
+        </div>
+        <p id="info"></p>
+        <textarea
+          spellcheck="false"
+          aria-label="SQL"
+          id="sql"
+          rows="7"
+        ></textarea
+        ><small id="time"></small>
+        <div id="result"></div>
+      </section>
+    </fieldset>
+    <footer>
+      <a href="https://www.rijdendetreinen.nl/en/open-data/"
+        >Rijden de Treinen</a
+      >
+      ·
+      <a
+        href="https://duckdb.org/2024/05/31/analyzing-railway-traffic-in-the-netherlands"
+        >DuckDB SQL</a
+      >
+      ·
+      <a href="https://duckdb.org/2025/03/28/using-duckdb-in-streamlit"
+        >Streamlit</a
+      >
+      · Natural Earth<br /><span id="note"></span>
+    </footer>
+  </main>
+  <script type="module" src="rail.js"></script>
+</html>

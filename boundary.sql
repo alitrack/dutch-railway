@@ -1,0 +1,1 @@
+COPY (select a.geometry.coordinates as rings from (select unnest(features) a from read_json('world.json')) where a.properties.ADMIN IN ('Netherlands','Germany','Belgium','France','Luxembourg') order by a.properties.ADMIN='Netherlands' desc) TO 'nl.json' (format json,array);

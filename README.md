@@ -1,0 +1,15 @@
+# Dutch Railway Explorer
+
+Serve `site` with any static HTTP host. For local use run `python -m http.server 18746 --bind 127.0.0.1 --directory site` and visit http://127.0.0.1:18746/?lang=zh or `?lang=en`. No API or Python runtime is needed in the browser. The Worker loads DuckDB-Wasm, Parquet and Spatial from this directory. The SQL editor accepts a query and previews up to 200 rows. Chart buttons restore the original query. Run only trusted SQL.
+
+## Data and semantics
+
+Based on [Dutch railway SQL](https://duckdb.org/2024/05/31/analyzing-railway-traffic-in-the-netherlands) and [the Streamlit example](https://duckdb.org/2025/03/28/using-duckdb-in-streamlit). Railway data from [Rijden de Treinen](https://www.rijdendetreinen.nl/en/open-data/), via DuckDB. Check source terms before public redistribution. Country outlines from Natural Earth, public domain.
+
+For a rebuild, download [2023](https://blobs.duckdb.org/nl-railway/services-2023.parquet), [2024](https://blobs.duckdb.org/nl-railway/services-2024.csv.gz), [stations](https://blobs.duckdb.org/nl-railway/stations-2023-09.csv), [tariff stations](https://blobs.duckdb.org/data/stations-2022-01.csv) and [distances](https://blobs.duckdb.org/data/tariff-distances-2022-01.csv) into an empty staging directory. Save [Natural Earth](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson) as `world.json`. Run `duckdb -bail -f /path/to/prepare.sql` and likewise `boundary.sql` there. Copy `daily.parquet`, `rides.parquet`, `stations.parquet`, `detail/`, `nl.json` and the two 2022 CSVs into `site/`.
+
+Rankings count stop rows including cancellations. The map filters to matched stations within its bounds. Nearest uses stations with more than 100 annual stop records and DuckDB 1.4.3 latitude-first spherical distance. The calendar counts distinct service IDs per month and ISO weekday. Raw views keep one row per stop with date, station code, name and service ID. Select a month or year query to fetch the corresponding partitions. The chart uses fixed queries and the SQL editor displays a separate table.
+
+## Verification
+
+With the server running, DuckDB CLI on PATH and Playwright Chromium installed, run `uv run --with playwright python check.py`. Set CHROME to a Chromium executable if needed. The test independently queries monthly Parquet files via native DuckDB and compares the displayed rankings and weekday counts.
