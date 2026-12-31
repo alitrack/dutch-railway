@@ -1,10 +1,14 @@
 # Dutch Railway Explorer
 
+Explore Dutch railway stops in 2023 and 2024 with DuckDB-Wasm, interactive maps and editable SQL in your browser.
+
+Select April 2023, open **Raw stops · month** and run `SELECT station, count(*) AS stops FROM raw_month GROUP BY station ORDER BY stops DESC LIMIT 1`. Expect Amsterdam Centraal with 33,426 stops.
+
 Serve `site` with any static HTTP host. For local use run `python -m http.server 18746 --bind 127.0.0.1 --directory site` and visit http://127.0.0.1:18746/?lang=zh or `?lang=en`. No API or Python runtime is needed in the browser. The Worker loads DuckDB-Wasm, Parquet and Spatial from this directory. The SQL editor accepts a query and previews up to 200 rows. Chart buttons restore the original query. Run only trusted SQL.
 
 ## Data and semantics
 
-Based on [Dutch railway SQL](https://duckdb.org/2024/05/31/analyzing-railway-traffic-in-the-netherlands) and [the Streamlit example](https://duckdb.org/2025/03/28/using-duckdb-in-streamlit). Railway data from [Rijden de Treinen](https://www.rijdendetreinen.nl/en/open-data/), via DuckDB. Check source terms before public redistribution. Country outlines from Natural Earth, public domain.
+Based on [Dutch railway SQL](https://duckdb.org/2024/05/31/analyzing-railway-traffic-in-the-netherlands) and [the Streamlit example](https://duckdb.org/2025/03/28/using-duckdb-in-streamlit). Railway data from [Rijden de Treinen](https://www.rijdendetreinen.nl/en/open-data/), via DuckDB. The [train archive](https://www.rijdendetreinen.nl/en/open-data/train-archive) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This project selects four columns, partitions them by month and aggregates them for charts. [Stations](https://www.rijdendetreinen.nl/en/open-data/stations) and [distances](https://www.rijdendetreinen.nl/en/open-data/station-distances) are CC0. Country outlines from Natural Earth, public domain.
 
 For a rebuild, download [2023](https://blobs.duckdb.org/nl-railway/services-2023.parquet), [2024](https://blobs.duckdb.org/nl-railway/services-2024.csv.gz), [stations](https://blobs.duckdb.org/nl-railway/stations-2023-09.csv), [tariff stations](https://blobs.duckdb.org/data/stations-2022-01.csv) and [distances](https://blobs.duckdb.org/data/tariff-distances-2022-01.csv) into an empty staging directory. Save [Natural Earth](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson) as `world.json`. Run `duckdb -bail -f /path/to/prepare.sql` and likewise `boundary.sql` there. Copy `daily.parquet`, `rides.parquet`, `stations.parquet`, `detail/`, `nl.json` and the two 2022 CSVs into `site/`.
 

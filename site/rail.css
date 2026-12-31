@@ -2,27 +2,36 @@
   box-sizing: border-box;
 }
 body {
-  --ink: #132e4d;
-  --bg: #f2f5f7;
   --paper: white;
-  --muted: #516780;
-  --line: #dce4ea;
-  --blue: #1765aa;
-  --accent: #ffbd31;
-  background: var(--bg);
-  color: var(--ink);
-  font: 15px/1.55 system-ui;
+  --ink: #080808;
+  --line: #c8c8c8;
+  --bar: #ededed;
+  --fill: #0001;
+  --link: #007bd2;
+  --fn: #915500;
+  --val: #087700;
+  --col: #007687;
+  --muted: #555;
   margin: 0;
-  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    15px/1.55 "IBM Plex Mono",
+    "Liberation Mono",
+    monospace;
 }
 body.dark {
   color-scheme: dark;
-  --ink: #ebf5ff;
-  --bg: #0d1b2a;
-  --paper: #162b41;
-  --muted: #b2c7d8;
-  --line: #30465b;
-  --blue: #77caff;
+  --muted: #bbb;
+  --paper: #141414;
+  --ink: #eee;
+  --line: #555;
+  --bar: #252525;
+  --fill: #fff2;
+  --link: #61baff;
+  --fn: #ffc064;
+  --val: #85e78a;
+  --col: #62e8ec;
 }
 header,
 .row {
@@ -33,9 +42,7 @@ header,
 }
 header {
   padding: 14px max(4%, (100% - 1080px)/2);
-  background: #102f51;
-  color: white;
-  border-bottom: 4px solid var(--accent);
+  border-bottom: 2px solid;
 }
 strong {
   font-size: 20px;
@@ -45,7 +52,7 @@ header small {
   color: inherit;
 }
 strong span {
-  color: var(--accent);
+  color: var(--link);
 }
 header small {
   margin-left: auto;
@@ -56,13 +63,13 @@ main {
   margin: 22px auto;
 }
 h1 {
-  font-size: clamp(24px, 4vw, 38px);
+  font-size: 26px;
   margin: 0 auto 0 0;
   letter-spacing: -0.035em;
 }
 h1:after {
   content: " Explorer";
-  color: var(--blue);
+  color: var(--link);
 }
 html[lang="zh"] h1:after {
   content: "探索";
@@ -72,20 +79,20 @@ select {
   background: var(--paper);
   color: var(--ink);
   border: 1px solid var(--line);
-  padding: 7px 11px;
+  padding: 4px 12px;
   font: inherit;
-  border-radius: 7px;
+  border-radius: 0;
   cursor: pointer;
   max-width: 100%;
 }
 button:hover,
 select:hover {
-  border-color: var(--blue);
+  border-color: var(--link);
 }
 #play,
 #run {
-  background: var(--accent);
-  color: #132e4d;
+  background: var(--ink);
+  color: var(--paper);
   font-weight: bold;
 }
 fieldset {
@@ -105,8 +112,8 @@ fieldset {
 section {
   background: var(--paper);
   border: 1px solid var(--line);
-  padding: 18px;
-  border-radius: 14px;
+  padding: 0 12px 12px;
+  border-radius: 0;
   margin-bottom: 16px;
 }
 .row b {
@@ -128,25 +135,25 @@ canvas {
   display: block;
   width: 100%;
   cursor: crosshair;
-  border-radius: 9px;
+  border-radius: 0;
   margin: 12px 0;
 }
 input {
   flex: 1;
   min-width: 50px;
-  accent-color: var(--blue);
+  accent-color: var(--link);
 }
 .item {
   display: flex;
   justify-content: space-between;
-  margin-top: 13px;
+  margin-top: 10px;
   gap: 6px;
 }
 .bar {
-  background: var(--blue);
+  background: var(--link);
   height: 5px;
   margin-top: 5px;
-  border-radius: 4px;
+  border-radius: 0;
 }
 #nearby .item {
   border-bottom: 1px solid var(--line);
@@ -167,24 +174,25 @@ table {
 td,
 th {
   padding: 5px;
-  border-radius: 4px;
+  border-radius: 0;
 }
 #heat td {
   text-align: center;
   cursor: pointer;
 }
 #heat td:hover {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink);
 }
 textarea {
   display: block;
   resize: vertical;
   width: 100%;
-  background: var(--bg);
+  background: var(--paper);
   color: var(--ink);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  font: 14px/1.6 monospace;
+  border-radius: 0;
+  font: inherit;
+  font-size: 14px;
   padding: 12px;
 }
 #time {
@@ -192,7 +200,7 @@ textarea {
   overflow-wrap: anywhere;
 }
 a {
-  color: var(--blue);
+  color: var(--link);
 }
 footer {
   padding-bottom: 28px;
@@ -202,7 +210,7 @@ footer {
     display: block;
   }
   section {
-    padding: 12px;
+    padding: 0 12px 12px;
   }
   header small {
     font-size: 11px;
@@ -221,3 +229,21 @@ footer {
     font-size: 11px;
   }
 }
+section > .row:first-child {
+  background: var(--bar);
+  margin: 0 -12px 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+button:hover {
+  color: var(--paper);
+  background: var(--ink);
+}
+#run:hover, #play:hover {
+  background: var(--link);
+}
+#result table { border-collapse: collapse; }
+#result :is(th, td) { border-bottom: 1px solid var(--line); }
+#result th { background: var(--bar); }
+.item { overflow-wrap: anywhere; }
+.item > :last-child { flex-shrink: 0; }

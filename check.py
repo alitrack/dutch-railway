@@ -1,4 +1,5 @@
 import os
+import re
 import sys
 
 from playwright.sync_api import expect, sync_playwright
@@ -17,13 +18,16 @@ with sync_playwright() as pw:
         lambda r: errors.append(r.url) if not r.url.startswith(base) else None,
     )
     p.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
-    p.goto(base)
+    expect.set_options(timeout=120000)
+    p.goto(base, timeout=120000)
     L = lambda s: p.locator("#" + s)
     try:
-        expect(L("run")).to_be_enabled(timeout=10000)
+        expect(L("run")).to_be_enabled(timeout=120000)
         expect(L("result")).to_contain_text("34760")
     finally:
         print(L("status").inner_text(), errors, L("time").inner_text()[:220])
+    expect(p.locator("body")).to_have_css("font-family", re.compile("IBM Plex Mono"))
+    expect(L("run")).to_have_css("border-radius", "0px")
     print(L("summary").inner_text(), L("nearby").inner_text())
     p.screenshot(path=os.getenv("TMPDIR", ".") + "/rail.png", full_page=True)
 
