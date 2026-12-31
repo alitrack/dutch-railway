@@ -1,0 +1,223 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  --ink: #132e4d;
+  --bg: #f2f5f7;
+  --paper: white;
+  --muted: #516780;
+  --line: #dce4ea;
+  --blue: #1765aa;
+  --accent: #ffbd31;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 system-ui;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+body.dark {
+  color-scheme: dark;
+  --ink: #ebf5ff;
+  --bg: #0d1b2a;
+  --paper: #162b41;
+  --muted: #b2c7d8;
+  --line: #30465b;
+  --blue: #77caff;
+}
+header,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+header {
+  padding: 14px max(4%, (100% - 1080px)/2);
+  background: #102f51;
+  color: white;
+  border-bottom: 4px solid var(--accent);
+}
+strong {
+  font-size: 20px;
+}
+span,
+header small {
+  color: inherit;
+}
+strong span {
+  color: var(--accent);
+}
+header small {
+  margin-left: auto;
+  overflow-wrap: anywhere;
+}
+main {
+  width: min(92%, 1080px);
+  margin: 22px auto;
+}
+h1 {
+  font-size: clamp(24px, 4vw, 38px);
+  margin: 0 auto 0 0;
+  letter-spacing: -0.035em;
+}
+h1:after {
+  content: " Explorer";
+  color: var(--blue);
+}
+html[lang="zh"] h1:after {
+  content: "探索";
+}
+button,
+select {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 7px 11px;
+  font: inherit;
+  border-radius: 7px;
+  cursor: pointer;
+  max-width: 100%;
+}
+button:hover,
+select:hover {
+  border-color: var(--blue);
+}
+#play,
+#run {
+  background: var(--accent);
+  color: #132e4d;
+  font-weight: bold;
+}
+fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 18px;
+}
+.grid > * {
+  min-width: 0;
+}
+section {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 18px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+.row b {
+  margin-right: auto;
+  font-size: 17px;
+}
+small,
+footer,
+p,
+#summary {
+  color: var(--muted);
+  font-size: 13px;
+}
+#summary {
+  margin: 6px 0 20px;
+  font-size: 16px;
+}
+canvas {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+  border-radius: 9px;
+  margin: 12px 0;
+}
+input {
+  flex: 1;
+  min-width: 50px;
+  accent-color: var(--blue);
+}
+.item {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 13px;
+  gap: 6px;
+}
+.bar {
+  background: var(--blue);
+  height: 5px;
+  margin-top: 5px;
+  border-radius: 4px;
+}
+#nearby .item {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 7px;
+}
+#heat,
+#result {
+  overflow: auto;
+  margin: 12px 0;
+  max-height: 410px;
+}
+table {
+  width: 100%;
+  font-size: 13px;
+  text-align: right;
+  white-space: nowrap;
+}
+td,
+th {
+  padding: 5px;
+  border-radius: 4px;
+}
+#heat td {
+  text-align: center;
+  cursor: pointer;
+}
+#heat td:hover {
+  outline: 2px solid var(--accent);
+}
+textarea {
+  display: block;
+  resize: vertical;
+  width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: 14px/1.6 monospace;
+  padding: 12px;
+}
+#time {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+a {
+  color: var(--blue);
+}
+footer {
+  padding-bottom: 28px;
+}
+@media (max-width: 800px) {
+  .grid {
+    display: block;
+  }
+  section {
+    padding: 12px;
+  }
+  header small {
+    font-size: 11px;
+  }
+  header {
+    gap: 6px;
+  }
+  strong {
+    font-size: 16px;
+  }
+  button,
+  select {
+    padding: 6px 8px;
+  }
+  #heat table {
+    font-size: 11px;
+  }
+}
