@@ -4,6 +4,20 @@
 
 Explore Dutch railway stops in 2023 and 2024 with DuckDB-Wasm, interactive maps and editable SQL in your browser.
 
+## Compare three engines
+
+[Compare in English](https://alitrack.github.io/dutch-railway/compare.html?lang=en) · [中文对比页](https://alitrack.github.io/dutch-railway/compare.html?lang=zh)
+
+Use desktop Chromium with Memory64 over HTTPS or localhost. Click **Run selected** or **Run all 6**. Only the comparison page loads Iceblood and chDB, after a run starts. Each run reads each required Parquet file once and verifies its SHA-256 against `site/rail-hashes.json`. Regenerate these hashes when rebuilding data. Workers execute serially in DuckDB, Iceblood, chDB order. Each engine receives its own copy of the same bytes. Stop reloads the page and discards edits.
+
+Compare April 2023 and April 2024 for Amsterdam Centraal and Utrecht Centraal. The monthly files yield 66,445 stops and 59,808 unique trains, then 71,225 and 64,393. Other presets use precomputed daily or weekday counts and station coordinates. No preset scans all 43 million raw records. The distance example uses a fixed Utrecht point and rounds to 0.01 km. Different spherical formulas can diverge near rounding boundaries.
+
+The first execution and median of five repeats include data conversion into comparable rows. Startup includes fetching the runtime and loading required extensions. Setup registers files and creates views where applicable. chDB uses inline CTEs. Browser caches and execution order affect timing. This measures end-to-end query latency in this page. No memory measurement is available. JSON includes raw samples, query text, runtime versions, checksums, complete rows and zero-based difference indices. Scalar values are compared as text with nulls preserved. Field names and native type labels are compared separately. Use deterministic, ordered, read-only SQL with small result sets. Each edit runs six times. The preview displays up to ten rows.
+
+Run `uv run --with playwright python check_compare.py` against the local site. Set `CHROME` for a custom executable. Pass a trailing-slash site URL to test a deployment.
+
+## Explorer
+
 Select April 2023, open **Raw stops · month** and run `SELECT station, count(*) AS stops FROM raw_month GROUP BY station ORDER BY stops DESC LIMIT 1`. Expect Amsterdam Centraal with 33,426 stops.
 
 Serve `site` with any static HTTP host. For local use run `python -m http.server 18746 --bind 127.0.0.1 --directory site` and visit http://127.0.0.1:18746/?lang=zh or `?lang=en`. No API or Python runtime is needed in the browser. The Worker loads DuckDB-Wasm, Parquet and Spatial from this directory. The SQL editor accepts a query and previews up to 200 rows. Chart buttons restore the original query. Run only trusted SQL.
