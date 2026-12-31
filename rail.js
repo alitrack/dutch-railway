@@ -1,4 +1,4 @@
-import * as duck from "./vendor/duckdb-wasm.esm.js";
+import * as duck from "./vendor/duckdb-wasm-1.33.1-dev136.0.esm.js";
 const $ = (id) => document.getElementById(id),
   url = (p) => new URL(p, document.baseURI).href;
 let zh =
@@ -49,7 +49,7 @@ FROM daily a JOIN stations s USING(code)
 WHERE ${where} AND lat BETWEEN 50.65 AND 53.65 AND lon BETWEEN 2.8 AND 8
 GROUP BY ALL ORDER BY stops DESC`,
     near: `SELECT station, lat, lon, round(ST_Distance_Sphere(
- ST_Point(lat,lon), ST_Point(${point.join(",")})) / 1000, 2) AS km
+ ST_Point(lon,lat), ST_Point(${point[1]},${point[0]})) / 1000, 2) AS km
 FROM stations WHERE code IN (
  SELECT code FROM daily WHERE year(d)=${year()} GROUP BY code HAVING sum(n)>100
 ) ORDER BY km, station LIMIT 5`,
@@ -452,9 +452,9 @@ document.querySelectorAll("[data-q]").forEach(
 async function boot() {
   db = new duck.AsyncDuckDB(
     new duck.VoidLogger(),
-    new Worker(url("vendor/duckdb-browser-eh.worker.js")),
+    new Worker(url("vendor/duckdb-browser-base.worker.js")),
   );
-  await db.instantiate(url("vendor/duckdb-eh.wasm"));
+  await db.instantiate(url("vendor/duckdb-base.wasm"));
   await db.open({});
   c = await db.connect();
   await c.query(`SET custom_extension_repository='${url("extensions")}'`);
@@ -463,6 +463,7 @@ async function boot() {
     await c.query(`FORCE INSTALL ${x}`);
     await c.query(`LOAD ${x}`);
   }
+  await c.query("SET geometry_always_xy=true");
   rings = await (await fetchOK("nl.json")).json();
   await Promise.all(
     [
@@ -476,7 +477,7 @@ async function boot() {
   for (const x of ["daily", "rides", "stations"])
     await c.query(`CREATE TABLE ${x} AS FROM '${x}.parquet'`);
   $("status").textContent =
-    "DuckDB-Wasm " + (await query("SELECT version() AS v"))[0].v;
+    "DuckDB-Wasm 1.33.1-dev136.0 · DuckDB " + (await query("SELECT version() AS v"))[0].v;
   $("day").max = 31;
   reset();
   await refresh();
