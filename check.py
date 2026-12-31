@@ -26,6 +26,19 @@ with sync_playwright() as pw:
         expect(L("result")).to_contain_text("34760")
     finally:
         print(L("status").inner_text(), errors, L("time").inner_text()[:220])
+    expect(L("status")).to_have_text("DuckDB-Wasm 1.33.1-dev136.0 · DuckDB v2.0.1")
+    assert L("nearby").inner_text().splitlines() == [
+        "Utrecht Centraal",
+        "0.02 km",
+        "Utrecht Vaartsche Rijn",
+        "1.38 km",
+        "Utrecht Maliebaan",
+        "1.47 km",
+        "Utrecht Zuilen",
+        "2.08 km",
+        "Utrecht Overvecht",
+        "2.54 km",
+    ]
     expect(p.locator("body")).to_have_css("font-family", re.compile("IBM Plex Mono"))
     expect(L("run")).to_have_css("border-radius", "0px")
     print(L("summary").inner_text(), L("nearby").inner_text())
@@ -65,6 +78,12 @@ with sync_playwright() as pw:
     assert "33426" in v
     L("month").select_option("4")
     expect(L("ranking")).to_contain_text("33,426")
+    counts = sql(
+        "detail",
+        "SELECT count(*), count(DISTINCT train) FROM raw_month "
+        "WHERE station IN ('Amsterdam Centraal','Utrecht Centraal')",
+    )
+    assert counts.splitlines()[-1].split() == ["66445", "59808"]
     L("year").select_option("2024")
     L("month").select_option("2")
     expect(L("ranking")).to_contain_text("39,201")
