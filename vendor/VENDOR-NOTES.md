@@ -13,3 +13,7 @@ fa88a43aa7366f3ac3b6d0ea6b3a0292c8da45b06070aabcd56da1233078ebcf  site/extension
 a09f306e600ed5ef708b9c41983735d914fbaec26e9d38959239b99678cbdca5  site/vendor/duckdb-base.wasm
 b26dea76877feea79b1b7cd4a231009fa6cb45d9b5ed2fac08d541ade21b0734  site/vendor/duckdb-wasm-1.33.1-dev136.0.esm.js
 ```
+## Optional comparison engines
+
+* `ice/` uses [iceblood-wasm 0.4.2](https://www.npmjs.com/package/iceblood-wasm/v/0.4.2), including the Arrow 21 browser bundle built in `alitrack/stocks-parquet-demo` at `9120f30`. See the included notices. Snapshot and row comparison functions are adapted from that project.
+* `ch/` uses the single-threaded [chdb-wasm 0.4.0](https://www.npmjs.com/package/chdb-wasm/v/0.4.0) distribution from `alitrack/stocks-chdb-demo` at `9cc268f`. The Wasm file was compressed with `gzip -n -1`. The page verifies the decompressed SHA-256 before passing it to the worker. See `ch/LICENSE`.

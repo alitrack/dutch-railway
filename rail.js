@@ -76,6 +76,7 @@ FROM (SELECT date_trunc('month', d) AS d, station, count(*) AS stops
   };
 }
 function translate() {
+  $("compare").href = "compare.html?lang=" + tr("en", "zh");
   document.documentElement.lang = tr("en", "zh");
   $("lang").textContent = tr("中文", "EN");
   document
